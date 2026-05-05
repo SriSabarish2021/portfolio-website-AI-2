@@ -1,0 +1,239 @@
+/* =========================================
+   SKILLS CSS
+   ========================================= */
+.skills-section {
+  padding: var(--section-pad) 0;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.skills-section::after {
+  content: 'SKILLS';
+  position: absolute;
+  bottom: -20px;
+  left: -10px;
+  font-family: var(--font-display);
+  font-size: clamp(80px, 18vw, 220px);
+  font-weight: 900;
+  color: var(--text);
+  opacity: 0.02;
+  letter-spacing: -0.06em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.skills__header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: clamp(40px, 6vw, 70px);
+}
+
+.skills__layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: clamp(30px, 5vw, 60px);
+  align-items: start;
+  margin-bottom: clamp(40px, 5vw, 60px);
+}
+
+/* Tabs */
+.skills__tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: sticky;
+  top: 100px;
+}
+
+.skill-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  position: relative;
+  text-align: left;
+}
+
+.skill-tab:hover {
+  color: var(--text);
+  background: var(--terracotta-dim);
+  border-color: var(--border);
+}
+
+.skill-tab--active {
+  color: var(--accent);
+  background: var(--terracotta-dim);
+  border-color: var(--accent);
+}
+
+.skill-tab__icon {
+  font-size: 16px;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.skill-tab__label {
+  flex: 1;
+}
+
+.skill-tab__indicator {
+  position: absolute;
+  right: -1px;
+  top: 20%;
+  height: 60%;
+  width: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+/* Skills display */
+.skills__display {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: clamp(24px, 4vw, 40px);
+  overflow: hidden;
+}
+
+.skills__category-heading {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Skill items */
+.skills__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skill-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.skill-item__name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.skill-item__pct {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.skill-item__track {
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--terracotta), var(--sage));
+  border-radius: 3px;
+  transform-origin: left;
+}
+
+/* Icons row */
+.skills__icons-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.skill-pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 14px;
+  background: var(--terracotta-dim);
+  color: var(--accent);
+  border-radius: 100px;
+  border: 1px solid rgba(196, 82, 42, 0.2);
+}
+
+/* Summary tags */
+.skills__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+}
+
+.skills__tag {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+  padding: 7px 18px;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  transition: all 0.2s ease;
+  background: var(--bg-2);
+}
+
+.skills__tag:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--terracotta-dim);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+  .skills__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .skills__tabs {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skill-tab {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .skill-tab__indicator {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills__display {
+    padding: 20px;
+  }
+}
